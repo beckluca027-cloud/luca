@@ -1,6 +1,6 @@
-5.2.0
-4b30c1f4c668aa48a414d24bcc5b26347662ae17cc9e0d74110e9af65444a341
+5.3.0
+2aa898cc00f775644984d4dbb1cd95d1c627b0ad4198137c07c522d86d22f7b8
 VOLTRIX.exe
-WASD-Tweak mit Strafe-Trainer, Crosshair im Vollbild, weiches Fenster, neue Animationen, Spiele-Bibliothek, FiveM-Server und mehr.
-WASD tweak with strafe trainer, crosshair in fullscreen, smooth window, new animations, game library, FiveM servers and more.
-qU+BEwE4NlfYtbebYynzJZ8Yo+mZTkgiyE3OijZCS9vvdcHLJcNdie1AngT3P+sVCYZDQz8458IwriSe6tozuOebNi37i50/nkH/YK9GXMELKdFqiyYZzCi1qj0+AuPDKU9OJZd6/qQRRKU4NI8ylc8OrEEdktlazFR3jzjVDnU2yuVN1Hv0wLCzkqQLIuMu+VIdNeW1Okq8dP8+P87IMcJpwHfyFucXRXnZy6GLJoUpGVWcD+6Tr7O4n2YcTN1kHbf2617wYyHHGKuS5rt2aXxlcEMInsJE7eFfzW+T4rh8sMPae/hGd/BgwX3LVo2r7moShqqiaQPY83ZxXd1iMQ==
+Neuer Lade-Bildschirm beim Updaten, WASD-Tweak mit Strafe-Trainer, Crosshair im Vollbild, Spiele-Bibliothek, FiveM-Server und mehr.
+New loading screen for updates, WASD tweak with strafe trainer, crosshair in fullscreen, game library, FiveM servers and more.
+WqH3xbKJn+/BWAQetTDXSSulLKYJVesXgBUvV5tx6n5l3/T3DxZabZ2mQBpTJ/18uhVJnZb6lv/Ot1KQVQ0QEI8gdGvLYMumyEjwzQiGsT5gYTyWFo3o4NEeaGgQyeIyqiJ92aNbAjRPfuIeensflXVIbZ0s2vJKweZ8KPLx3rUpXWwdb6y44MMSft/LJMcw4KHwABGnBmY+IaEj1O8Z9LcI0ea7U6t6/MgsjWSr7jRk3RIzwsSEI8Oh6FGQazQxzgKT8WJKKnu7RwqgxGzZ9B+huwyndoqkPqw2Ak/XtsyGW1G6aQXKxYsGFRVnlv8Wq7qjIp8ZoZ4qnwg8lW6gig==
