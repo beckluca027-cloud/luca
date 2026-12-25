@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#06030B">
@@ -60,7 +60,7 @@ ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 li { display: flex; gap: 8px; }
 li .pick { flex: 1; min-width: 0; min-height: 58px; padding: 8px 12px; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
 li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-li small { font-size: 12.5px; color: var(--muted); white-space: nowrap; } li small.off { color: var(--bad); }
+li small { font-size: 12.5px; color: var(--muted); white-space: nowrap; } li small.off { color: var(--bad); } li small.wait { color: #FFC04D; }
 li .orb { grid-column: 1 / -1; font-size: clamp(10px, 3vw, 12px); font-weight: 400; color: var(--muted); }
 li .del { width: 46px; padding: 0; font-size: 20px; color: var(--muted); }
 #login { min-height: 78vh; align-content: center; text-align: center; }
@@ -128,16 +128,18 @@ dialog p { color: var(--muted); font-size: 15px; } dialog .yes { background: #5B
   </div></section>
 </main>
 
-<dialog id="ask"><h2>Eintrag löschen?</h2><p>Nur der Eintrag im Verlauf wird gelöscht. Der Key selbst bleibt gültig.</p><div class="two"><button type="button" id="no">Abbrechen</button><button type="button" id="yes" class="yes">Löschen</button></div></dialog>
+<dialog id="ask"><h2 id="asktitle"></h2><p id="asktext"></p><div class="two"><button type="button" id="no">Abbrechen</button><button type="button" id="yes" class="yes"></button></div></dialog>
 <div id="say" role="status"></div>
 
 <script>
 "use strict";
 // Das Geheimnis fuer die Keys steckt hier nur verschluesselt drin. Ohne Passwort ist diese Seite wertlos.
-const BOX = { salt: "SQIlsSpSq6TbmUsrendqkg==", iv: "p3plQS7VywOAZ5LHNnPdIQ==", data: "pQk5+qjRly1ytgU3clPp/pQgYn0o01+aUnFeTTqiNqx+M7OR36LrpFqBKE+rp1Ff", mac: "Z+NR6lH2ku9iu1+lVqCpPkwxyjIpmwz/KO39rKV4Iyg=", rounds: 1000000 };
+const BOX = { salt: "cXc347FJjkAXX7LSDgyJTQ==", iv: "lGz8p2pqPysEN9VBWg1YUg==", data: "faWkWGOP5X8J+g09knDkBlsxzvsH5ZRqMOAAVfNqoqyp9CDHdzo2XK/V+nlfdUAB", mac: "UwtZ8GPHDHTsRi7LOSlwZ/hzFTigKoa+iMAvR54hBj0=", rounds: 1000000 };
 const $ = id => document.getElementById(id), utf = new TextEncoder(), sub = window.crypto && crypto.subtle;
 const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", FOREVER = 65535, START = Date.UTC(2026, 0, 1), DAY = 864e5, STORE = "voltrix-verlauf";
 const TERMS = [["1 Tag", 1], ["7 Tage", 7], ["30 Tage", 30], ["90 Tage", 90], ["Für immer", 0]];
+const REPO = "beckluca027-cloud/luca", BRANCH = "main";
+let asked = 0, asking = false, later = 0;
 let signer = null, vault = null, sales = [], term = 2, current = "", away = 0, sayer = 0;
 
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), base = b => btoa(String.fromCharCode(...b));
@@ -162,6 +164,16 @@ async function makeKey(device, day) {
   const v = (BigInt(day) << 44n) | (m >> 4n); let text = "VOLTRIX";
   for (let i = 0; i < 12; i++) { if (i % 4 === 0) text += "-"; text += ALPHA[Number((v >> BigInt(55 - 5 * i)) & 31n)]; }
   return text;
+}
+// Gelöschte Keys sperren: gleiche Kennung wie Lock.Id in Core.cs. Bestätigt wird auf GitHub, deshalb steckt hier kein Zugangsschlüssel drin
+async function lockId(key) {
+  const body = key.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/^(VOLTRIX)+/, "").slice(0, 12).replace(/O/g, "0").replace(/[IL]/g, "1");
+  return [...new Uint8Array(await sub.digest("SHA-256", utf.encode("VOLTRIX-gesperrt|" + body)))].slice(0, 10).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const addPage = id => "https://github.com/" + REPO + "/new/" + BRANCH + "?filename=gesperrt/" + id + ".txt&value=gesperrt%20" + id + "&message=Key%20gesperrt";
+const removePage = id => "https://github.com/" + REPO + "/delete/" + BRANCH + "/gesperrt/" + id + ".txt";
+async function isLocked(id) {   // true, false oder null (nicht erreichbar)
+  try { const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/gesperrt/" + id + ".txt?ref=" + BRANCH, { cache: "no-store" }); return r.ok ? true : r.status === 404 ? false : null; } catch (e) { return null; }
 }
 const today = () => { const n = new Date(); return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - START) / DAY); };
 const date = day => { const d = new Date(START + day * DAY), z = n => String(n).padStart(2, "0"); return z(d.getUTCDate()) + "." + z(d.getUTCMonth() + 1) + "." + d.getUTCFullYear(); };
@@ -188,10 +200,24 @@ function fill() {
   for (const s of sales) {
     const li = document.createElement("li"), pick = document.createElement("button"), name = document.createElement("b"), end = document.createElement("small"), key = document.createElement("span"), del = document.createElement("button"), live = s.day >= now;
     pick.type = del.type = "button"; pick.className = "pick"; del.className = "del"; key.className = "orb"; name.textContent = s.name; key.textContent = s.key; del.textContent = "×"; del.setAttribute("aria-label", "Eintrag " + s.name + " löschen");
-    end.textContent = s.day === FOREVER ? "für immer" : (live ? "bis " : "abgelaufen ") + date(s.day); if (!live) end.className = "off";
-    pick.onclick = () => { show(s.key); copy(s.key); }; del.onclick = () => { $("ask").showModal(); $("yes").onclick = async () => { $("ask").close(); sales = sales.filter(x => x !== s); fill(); if (!await save()) say("Verlauf nicht gespeichert", false); }; };
+    end.textContent = s.day === FOREVER ? "für immer" : (live ? "bis " : "abgelaufen ") + date(s.day); if (!live) end.className = "off"; else if (s.wait) { end.className = "wait"; end.textContent = "wartet auf GitHub"; }
+    pick.onclick = () => { show(s.key); copy(s.key); }; del.onclick = () => drop(s, live);
     pick.append(name, end, key); li.append(pick, del); list.append(li);
   }
+}
+function question(title, text, yes, run, cancel) { $("asktitle").textContent = title; $("asktext").textContent = text; $("yes").textContent = yes; $("yes").onclick = () => { $("ask").close(); run(); }; $("no").onclick = () => { $("ask").close(); if (cancel) cancel(); }; $("ask").showModal(); }
+async function keep() { fill(); if (!await save()) say("Verlauf nicht gespeichert", false); }
+async function drop(s, live) {
+  if (!live) { question("Eintrag löschen?", "Dieser Key gilt nicht mehr. Es wird nur der Eintrag gelöscht.", "Löschen", () => { sales = sales.filter(x => x !== s); keep(); }); return; }
+  const page = addPage(await lockId(s.key)), open = () => { window.open(page, "_blank", "noopener"); s.wait = 1; asked = Date.now(); keep(); };
+  if (s.wait) question("Noch nicht gelöscht", "Auf GitHub fehlt noch der Klick auf „Commit changes“. Mit Abbrechen bleibt der Key gültig.", "GitHub öffnen", open, () => { delete s.wait; keep(); });
+  else question("Key löschen?", "Der Kunde wird dann ausgeloggt. Dafür öffnet sich GitHub, drück dort einmal auf den grünen Knopf „Commit changes“.", "Löschen", open);
+}
+// Wurde das Sperren auf GitHub bestätigt? Beim Zurückkommen auf die Seite und alle 90 Sekunden
+async function confirmLocks() {
+  const open = [...new Set(sales.filter(s => s.wait).map(s => s.key))].slice(0, 3); if (!signer || asking || !open.length || document.hidden) return; clearTimeout(later); const left = 5000 - (Date.now() - asked); if (left > 0) { later = setTimeout(confirmLocks, left + 50); return; } asking = true; asked = Date.now();
+  const done = []; for (const k of open) if (await isLocked(await lockId(k)) === true) done.push(k); asking = false;
+  if (done.length) { sales = sales.filter(s => !(s.wait && done.includes(s.key))); await keep(); say("Key gelöscht. Der Kunde wird ausgeloggt.", true); }
 }
 function device() { return $("id").value; }
 function clean() {   // Aus einer ganzen Nachricht die ID herausfinden
@@ -207,11 +233,11 @@ $("login").onsubmit = async e => {
   try { ok = await unlock(pw); } catch (x) { broken = true; }
   b.disabled = false; b.textContent = "ÖFFNEN";
   if (!ok) { h.hidden = false; h.textContent = broken ? "Das hat nicht geklappt. Bitte lade die Seite neu." : "Das Passwort stimmt nicht."; $("pwbox").className = "box wrong"; $("pw").select(); return; }
-  $("pw").value = ""; $("login").hidden = true; $("app").hidden = false; window.scrollTo(0, 0); await load(); terms(); fill();
+  $("pw").value = ""; $("login").hidden = true; $("app").hidden = false; window.scrollTo(0, 0); await load(); terms(); fill(); confirmLocks();
 };
 $("see").onchange = () => { $("pw").type = $("see").checked ? "text" : "password"; };
 $("lock").onclick = () => location.reload();
-$("no").onclick = () => $("ask").close();
+setInterval(confirmLocks, 90000); window.addEventListener("focus", confirmLocks);
 $("id").oninput = clean; $("who").onkeydown = $("id").onkeydown = e => { if (e.key === "Enter") $("make").click(); };
 $("paste").onclick = async () => { try { $("id").value = await navigator.clipboard.readText(); clean(); } catch (e) { say("Bitte lange ins Feld drücken und Einfügen wählen", false); $("id").focus(); } };
 $("copy").onclick = () => copy(current);
@@ -221,11 +247,12 @@ $("make").onclick = async () => {
   const day = TERMS[term][1] ? today() + TERMS[term][1] : FOREVER, key = await makeKey(id, day);
   sales.unshift({ name: $("who").value.trim() || "Ohne Namen", day, key, made: today() }); show(key); fill(); $("result").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   await copy(key); if (!await save()) say("Key ist fertig, aber der Verlauf wurde nicht gespeichert", false);
+  const lock = await lockId(key); if (await isLocked(lock) === true) question("Dieser Key ist gesperrt", "Du hast genau diesen Key schon einmal gelöscht. Zum Entsperren öffnet sich GitHub, drück dort auf den grünen Knopf " + String.fromCharCode(8222) + "Commit changes" + String.fromCharCode(8220) + ".", "Entsperren", () => window.open(removePage(lock), "_blank", "noopener"));
 };
 TERMS.forEach((t, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.onclick = () => { term = i; terms(); }; $("chips").append(b); });
 if (!navigator.share) { $("share").hidden = true; $("copy").style.gridColumn = "1 / -1"; } if (!(navigator.clipboard && navigator.clipboard.readText)) $("pasteline").remove();
 // Nach 10 Minuten im Hintergrund wieder sperren
-document.addEventListener("visibilitychange", () => { if (document.hidden) away = Date.now(); else if (signer && away && Date.now() - away > 6e5) location.reload(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) away = Date.now(); else if (signer && away && Date.now() - away > 6e5) location.reload(); else confirmLocks(); });
 </script>
 </body>
 </html>
