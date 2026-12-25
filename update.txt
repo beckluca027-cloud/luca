@@ -1,6 +1,6 @@
-5.7.0
-78847a5376f3612b309cffbb5f926ffd69b401e20cdafb98c7d013c4663cf7a5
+5.8.0
+2e82fe52387390accf4f3d1ea0ab62a4e24185aa25b1774740a4b865d2b0a47c
 VOLTRIX.exe
-Neu: Sichere Keys, du brauchst einmal einen neuen.
-New: Secure keys, you need a new one once.
-Krw6cqEIklQcsNrhFHs9n3AZJ392YLhpx9DZnawyt+rv8bEQKpfcMxmA/buE5+VwIalm7fKAHmiVOEIT4QdiR5CXqLk2EqlIEmaqxH39+AmVDHWLPKG8UVR4qUA66vseb6IaelfvN7nUFLTxGsjbfkRCYX1EKrI0QHPQOoUW6dvJXQmttnOp+JPejADTQWbfyqXl7F8vPUWitwu9REl8FGyWjemjcnUwnxEUw36pTq6p4GhqrOXChKOW6iCKsRmUbdq4Oh4dTjfNg539WqhXIyZyN+q3UP3lo6T5Jz2G0sHELtKJjD7I5gJyqXP1nC15CVACkajMRD/W9nDXsCB/zg==
+Neu: Kurzer Key wie vorher, Sechs Designs fürs Menü, Weiches Schließen.
+New: Short key as before, Six menu designs, Smooth closing.
+zlIw1Ce7/cHz+NpSxHAkXmduA/9VbxpzPtNxkVnuM+vKmMWuJJvg4wDu+Xb0wfczwjzEiRVVx3Ul2qCKHCFq1haqTehG7DndC5UOEP2sdzGxmTRAVfTJ8U5Gu8l7jhBCpsNUVam5pMzY9qgKMRj8m9LgA0FpvjTMRUdzNX0wuwR4+S/Ge8tDSz/KiMe+gXBkFUQJ1q8nal1RscaiBzoo3fVutFTJIPkEeHIOKyeE65FJnHdved/Ix0KEGBd+SdbFbkm82dRWz1Cmv+zMlQjGH3UX8WxoH5amRwBxLfVnprINJKnfy7nSobt6FwUKfDzfK0qLewzT6xrL3y1ywpwfwA==
