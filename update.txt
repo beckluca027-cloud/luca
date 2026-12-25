@@ -1,6 +1,6 @@
-5.3.0
-2aa898cc00f775644984d4dbb1cd95d1c627b0ad4198137c07c522d86d22f7b8
+5.4.0
+7af4312bd4689cc00201a974be0a7f83fa2019bf5897813690f15d5b948672cd
 VOLTRIX.exe
-Neuer Lade-Bildschirm beim Updaten, WASD-Tweak mit Strafe-Trainer, Crosshair im Vollbild, Spiele-Bibliothek, FiveM-Server und mehr.
-New loading screen for updates, WASD tweak with strafe trainer, crosshair in fullscreen, game library, FiveM servers and more.
-WqH3xbKJn+/BWAQetTDXSSulLKYJVesXgBUvV5tx6n5l3/T3DxZabZ2mQBpTJ/18uhVJnZb6lv/Ot1KQVQ0QEI8gdGvLYMumyEjwzQiGsT5gYTyWFo3o4NEeaGgQyeIyqiJ92aNbAjRPfuIeensflXVIbZ0s2vJKweZ8KPLx3rUpXWwdb6y44MMSft/LJMcw4KHwABGnBmY+IaEj1O8Z9LcI0ea7U6t6/MgsjWSr7jRk3RIzwsSEI8Oh6FGQazQxzgKT8WJKKnu7RwqgxGzZ9B+huwyndoqkPqw2Ak/XtsyGW1G6aQXKxYsGFRVnlv8Wq7qjIp8ZoZ4qnwg8lW6gig==
+Neu: Crosshair im Vollbild, Speedtest ohne Ruckeln, Was ist neu.
+New: Crosshair in fullscreen, Smooth speed test, What's new.
+byFXK+o1y68JRkk0ab/ZbEkkLizcXh9IoNoPYvxTB9L6QmOGrGx8o/ZCMvqdPROVkCKzw22rFu4+V+eqKjA4m2yuZwildQclz66b/30LgDowzKC7RWDTHzLRjeG7PxvSpnKuk9q7TMMIDTV9MV5ZkhBYweAYS1M/Phg7EfpEU0gu1v5RDJdHShG58eQ9Labm3XX9HpTUVkTFCNqVKbHhdDP1BZo8Swwv0tXIg7mMim3bQftK8hlHenmuI0FaPBOPSQs9cQyoB7hFtsZfQH7tB2cJSkPpD1S2dJKUWH6vqHN2vW1zGI+SeYeNeIXpkgSy6VDVegr+r1DKstcj45WUnw==
